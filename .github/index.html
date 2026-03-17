@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>buhneste cu ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b0c1e 0%, #1a1e40 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+            touch-action: manipulation; /* prevent double-tap zoom */
+            padding: 12px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 380px;
+            background: rgba(255, 245, 250, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 200, 220, 0.3);
+            border-radius: 60px 60px 40px 40px;
+            padding: 30px 22px 40px 22px;
+            box-shadow: 0 30px 45px rgba(0, 0, 0, 0.5), 0 0 0 2px #ffb6c180 inset;
+            transition: all 0.2s;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            text-align: center;
+            color: #ffe6f0;
+            text-shadow: 0 0 8px #ff69b4, 0 4px 10px #4a1e44;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            word-break: break-word;
+        }
+
+        .sub {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #ffd9e8;
+            margin-bottom: 36px;
+            font-style: italic;
+            background: rgba(255, 128, 191, 0.2);
+            padding: 8px 14px;
+            border-radius: 100px;
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            backdrop-filter: blur(4px);
+            border: 1px solid #ffa3c7;
+        }
+
+        /* BUTONUL principal — uriaș, de apăsat cu poftă */
+        .love-button {
+            width: 100%;
+            background: radial-gradient(circle at 30% 20%, #ff3b6f, #b2225a);
+            border: none;
+            border-radius: 140px;
+            padding: 32px 16px;
+            box-shadow: 0 20px 30px rgba(180, 0, 80, 0.7), 0 8px 0 #5a1e3a, 0 0 0 6px #ffc0cb88;
+            font-size: 3.8rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 3px 3px 0 #6b1e3a;
+            cursor: pointer;
+            transition: all 0.1s cubic-bezier(0.2, 1.6, 0.5, 1);
+            touch-action: manipulation;
+            line-height: 1.2;
+            margin-bottom: 40px;
+            border: 2px solid #ffb0d0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .love-button:active {
+            transform: scale(0.96);
+            box-shadow: 0 8px 0 #4a142e, 0 0 0 6px #ffa5c3;
+            background: radial-gradient(circle at 30% 30%, #ff2b5f, #9f1e4b);
+        }
+
+        /* inima care pulsează langa text */
+        .pulse-heart {
+            font-size: 4rem;
+            display: inline-block;
+            animation: thump 1.2s infinite ease-in-out;
+            filter: drop-shadow(0 0 8px #ffc0cb);
+        }
+
+        @keyframes thump {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.2); }
+            50% { transform: scale(1.1); }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* containerul în care "buhnește și curge" */
+        .explosion-box {
+            background: rgba(10, 5, 20, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 60px 60px 30px 30px;
+            padding: 26px 12px 20px 12px;
+            border: 2px dashed #ff98b9;
+            min-height: 200px;
+            max-height: 340px;
+            overflow-y: auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px 18px;
+            box-shadow: inset 0 0 40px #ffa0c544, 0 10px 20px #00000055;
+            scrollbar-width: thin;
+            scrollbar-color: #ff80b0 #2a1a2e;
+        }
+
+        .explosion-box::-webkit-scrollbar {
+            width: 6px;
+        }
+        .explosion-box::-webkit-scrollbar-track {
+            background: #2a1a2e;
+            border-radius: 20px;
+        }
+        .explosion-box::-webkit-scrollbar-thumb {
+            background: #ff80b0;
+            border-radius: 20px;
+        }
+
+        /* inimioarele / textul care curge */
+        .love-item {
+            font-size: 2.4rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 220, 240, 0.9);
+            backdrop-filter: blur(2px);
+            padding: 10px 18px;
+            border-radius: 80px;
+            box-shadow: 0 0 0 3px white, 0 8px 0 #b03b5f, 0 12px 18px black;
+            color: #c1235c;
+            font-weight: 700;
+            text-shadow: 2px 2px 0 #ffc0cb;
+            border: 1px solid #ffea00;
+            transform: rotate(0deg) scale(1);
+            animation: pop-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            word-break: break-word;
+            max-width: 100%;
+        }
+
+        @keyframes pop-in {
+            0% { opacity: 0; transform: scale(0.2) rotate(-10deg); }
+            80% { transform: scale(1.1) rotate(2deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        /* inimă specială pentru varietate */
+        .love-item span {
+            font-size: 2.2rem;
+            margin-right: 6px;
+        }
+
+        .small-note {
+            text-align: center;
+            margin-top: 16px;
+            color: #ffb7cc;
+            font-size: 1.2rem;
+            font-weight: 500;
+            text-shadow: 0 2px 4px black;
+            opacity: 0.9;
+        }
+
+        .small-note i {
+            font-style: normal;
+            display: inline-block;
+            animation: glitter 2s infinite;
+        }
+
+        @keyframes glitter {
+            0% { opacity: 1; text-shadow: 0 0 3px gold; }
+            50% { opacity: 1; text-shadow: 0 0 12px #ffaeff, 0 0 6px #ff69b4; }
+            100% { opacity: 1; text-shadow: 0 0 3px gold; }
+        }
+
+        /* buton reset ca să nu dai refresh */
+        .reset-link {
+            text-align: center;
+            margin-top: 16px;
+        }
+        .reset-link button {
+            background: none;
+            border: 2px solid #ff92b4;
+            color: #ffc0db;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            backdrop-filter: blur(8px);
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px #51002b;
+        }
+        .reset-link button:active {
+            background: #ff92b4;
+            color: #1d0a13;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" role="main">
+        <h1>❤️ pentru tine ❤️</h1>
+        <div class="sub">atinge butonul și simte</div>
+
+        <!-- BUTONUL MARE DE BUHNIT -->
+        <button class="love-button" id="buhnitorul" aria-label="buhnește iubire">
+            <span class="pulse-heart">❤️</span> BUHN ❤️
+        </button>
+
+        <!-- AICI BUHNESC SI CURG "TE IUBESC" -->
+        <div class="explosion-box" id="curgatorul">
+            <!-- mesajele vor apărea aici dinamic -->
+        </div>
+
+        <div class="small-note">
+            ✨ curge și <i>bufnește</i> iubire ✨
+        </div>
+
+        <!-- buton mic de reset / ștergere -->
+        <div class="reset-link">
+            <button id="stergeTot">◇ șterge flow ◇</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // Array cu mesaje random de "te iubesc" și inimi
+            const loveMessages = [
+                "❤️ TE IUBESC ❤️",
+                "💖 te iubesc 💖",
+                "💘 te ador 💘",
+                "💕 iubire 💕",
+                "💞 TE IUBESC 💞",
+                "💓 inimioara mea 💓",
+                "💗 la tine 💗",
+                "🩷 iubirea mea 🩷",
+                "💝 TE IUBESC MULT 💝",
+                "❤️‍🔥❤️‍🔥❤️‍🔥",
+                "💟 forever 💟",
+                "💖💖💖",
+                "🌹 te iubesc 🌹",
+                "✨ te iubesc ✨",
+                "🌸 inima mea 🌸",
+                "🥰 iubirea mea 🥰",
+                "❤️ te pup ❤️",
+                "💋 TE IUBESC 💋",
+                "💞 inima ta 💞",
+                "💘 ♾️ 💘",
+                "🫶🫶🫶",
+                "💕 ești specială 💕",
+                "💗 tu și eu 💗"
+            ];
+
+            // Funcție care returnează un mesaj random
+            function randomLoveMessage() {
+                return loveMessages[Math.floor(Math.random() * loveMessages.length)];
+            }
+
+            // Referințe la elemente
+            const buhnBtn = document.getElementById('buhnitorul');
+            const containerCurgator = document.getElementById('curgatorul');
+            const stergeBtn = document.getElementById('stergeTot');
+
+            // Fără dublă declanșare pe mobil (prevenim eventuale bug-uri)
+            buhnBtn.addEventListener('touchstart', (e) => {
+                e.preventDefault();  // prevent default ca să nu apară menu sau zoom
+                // dar declanșăm și click ca să fie unitar
+            });
+
+            // Funcția care creează un element nou și îl împinge în container
+            function adaugaLoveItem() {
+                const item = document.createElement('div');
+                item.className = 'love-item';
+
+                // Uneori punem un span cu o inimă, alteori doar text random
+                const mesaj = randomLoveMessage();
+                item.textContent = mesaj;  // text + inimi direct
+
+                // Atașăm eveniment ca la click pe orice element să dispară (zâmbitor)
+                item.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    this.style.transition = 'opacity 0.2s, transform 0.2s';
+                    this.style.opacity = '0';
+                    this.style.transform = 'scale(0.1)';
+                    setTimeout(() => {
+                        if (this.parentNode) {
+                            this.parentNode.removeChild(this);
+                        }
+                    }, 200);
+                });
+
+                containerCurgator.appendChild(item);
+
+                // Scroll automat în jos pentru a vedea ultimul „buh”
+                containerCurgator.scrollTop = containerCurgator.scrollHeight;
+            }
+
+            // Când se apasă butonul: buhnește și curge
+            function buhneste() {
+                // de câte ori? Hai să adăugăm între 1 și 4 elemente de fiecare dată (mai realist pentru "buh")
+                const count = Math.floor(Math.random() * 4) + 1; // 1-4
+                for (let i = 0; i < count; i++) {
+                    adaugaLoveItem();
+                }
+
+                // efect subtil de vibrație? dacă browserul suportă
+                if (navigator.vibrate) {
+                    navigator.vibrate(20); // tiny feedback
+                }
+
+                // putem da un mic flash butonului
+                buhnBtn.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    buhnBtn.style.transform = '';
+                }, 120);
+            }
+
+            // evenimente atât click cât și touch (pentru orice)
+            buhnBtn.addEventListener('click', buhneste);
+            buhnBtn.addEventListener('touchstart', buhneste, { passive: false }); // pasiv false ca să facem preventDefault
+
+            // Buton șterge tot
+            stergeBtn.addEventListener('click', function() {
+                containerCurgator.innerHTML = ''; // gătește tot
+                // (opțional) mai adaugăm un pic de feedback
+                if (navigator.vibrate) navigator.vibrate(10);
+            });
+
+            // Adăugăm și un efect de confetti ușor? Nu complicăm, dar putem da un mic ❤️ din când în când
+            // bonus: dacă vrei un buhn automat la încărcare? hai să nu, dar putem lăsa un mesaj inițial cald.
+            window.addEventListener('load', function() {
+                // adăugăm câteva elemente la început ca să nu fie gol
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        adaugaLoveItem();
+                    }, i * 150);
+                }
+            });
+
+            // oprește dublu tap pe buton de zoom
+            buhnBtn.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+            }, { passive: false });
+
+        })();
+    </script>
+
+    <!-- fallback pentru browsere fără vibrații -->
+</body>
+</html>
